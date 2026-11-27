@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Lecteur vidéo</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#ccc;font:15px system-ui,sans-serif}
+iframe{display:block;border:0;width:100%;height:100%}
+p{margin:0;height:100%;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<script>
+/* Page relais : affiche le lecteur YouTube seul (adresse : …/#v=<identifiant>).
+   YouTube refuse un lecteur intégré dans un fichier ouvert depuis l'ordinateur (erreur 153) ;
+   placé dans cette page en ligne, il reçoit une origine valable. Aucun suivi, aucune donnée gardée. */
+(function(){
+  var m = /(?:^#|&)v=([\w-]{6,20})(?:&|$)/.exec(location.hash);
+  if (!m){ var p = document.createElement('p'); p.textContent = 'Aucune vidéo'; document.body.appendChild(p); return; }
+  var f = document.createElement('iframe');
+  f.title = 'Vidéo';
+  f.src = 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0&autoplay=1&playsinline=1';
+  f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+  f.setAttribute('allowfullscreen', '');
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
